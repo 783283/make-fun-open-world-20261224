@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Signal — Atlas of the Drowned Post</title>
+<style>
+  html,body{margin:0;padding:0;background:#07131d;height:100%;overflow:hidden;
+    font-family:Georgia,'Times New Roman',serif;color:#f4e8c8}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(1200px 700px at 50% 40%,#123043 0%,#07131d 70%)}
+  canvas{display:block;box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 0 2px #2c4a5a;border-radius:6px}
+  #hint{position:fixed;left:12px;bottom:10px;font-size:12px;letter-spacing:.04em;
+    color:#9fc3cf;opacity:.85;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<div id="hint">WASD move &middot; Mouse aim, click = lantern flare &middot; E talk / light &middot; F mount / sail &middot; Shift sprint &middot; M map &middot; P pause &middot; 0 mute</div>
+<!-- Load order matters: brief data, world, route, lore, ledger, travel,
+     hud, audio, then the engine that ties them together. No network,
+     no libraries: every file below ships inside game/. -->
+<script src="src/judgeBrief.js"></script>
+<script src="src/worldMap.js"></script>
+<script src="src/routeRibbon.js"></script>
+<script src="src/landmarkLore.js"></script>
+<script src="src/questLedger.js"></script>
+<script src="src/mountAndSail.js"></script>
+<script src="src/minimapHud.js"></script>
+<script src="src/audioLantern.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
